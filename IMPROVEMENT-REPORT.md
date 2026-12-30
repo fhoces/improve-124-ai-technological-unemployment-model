@@ -6,7 +6,7 @@
 | Authors | Ping Wang and Tsz-Nga Wong, 2025 |
 | Version used | NBER Working Paper 33867, May 2025, https://www.nber.org/papers/w33867 |
 | Census score before | 2 of 6: a theoretical model stated in full, with the source and value of every parameter and the method of solution printed; no code published |
-| Census score after | 4 of 6: the authors' model, solved by our own code at the parameters printed in Table 4, runs; its 5- and 10-year path numbers lie within 1 percent of the printed ones but do not round to the printed digits; marks "our code", "model run on its printed parameters", "scored on the 5- and 10-year path (the headline is a printed formula of two parameters)" |
+| Census score after | 5 of 6 since 29 December 2026 (matches, from processed data or inputs as printed), under the match rule of that date: within 10 percent of the printed number (note of 29 December 2026 below). Before: 4 of 6: the authors' model, solved by our own code at the parameters printed in Table 4, runs; its 5- and 10-year path numbers lie within 1 percent of the printed ones but do not round to the printed digits; marks "our code", "model run on its printed parameters", "scored on the 5- and 10-year path (the headline is a printed formula of two parameters)" |
 | Date | 29 December 2026 |
 | Done by | Claude Opus 5.5, under the census project's improvement protocol |
 | Cost | 6.66 dollars at API list prices: 2.35 for the searches, the code and its checks and 4.31 for the second check and this repository |
@@ -45,3 +45,9 @@ Python 3.11 with numpy, scipy and matplotlib. From the folder `improved/`: `pyth
 
 ## 9. Files
 `code/` the model, the runner and the comparison. `inputs/` the parameter table and its source. `out/` results, the 20-year path, the drawing, the checks and the choices. `log/frozen.txt` the note written before the first run; `log/diagnostics.txt` the runs made after it. `test/` the printed targets and the tests with planted errors.
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. This report was written under the earlier rule (within 4 percent, and in some cases rounding to the printed digits). Nothing in the code or the outputs changed. The 5-year employment loss, 11.57 against 11.5 points, is 0.6 percent above: a match. Under the earlier rule it was a miss, because it does not round to the printed digits.
+
+29 December 2026: level 4 to 5, match rule changed to within 10 percent of the printed number (was 4 percent and rounding).
