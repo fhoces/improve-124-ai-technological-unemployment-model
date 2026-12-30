@@ -1,0 +1,26 @@
+[main] long_run_employment_change_pct: ours -23.0513, printed -23 (abstract; section 5.2, page 30 ("employment loss of 23%")); band 4%: yes, rounds to printed digits: yes  PASSED
+[side] kappa: ours 0.0773052, printed 0.077 (Table 4, page 27; page 30); band 4%: yes, rounds to printed digits: yes  PASSED
+[side] s0: ours 0.609474, printed 0.609 (page 30); band 4%: yes  PASSED
+[side] pi_A: ours 1.94853, printed 1.949 (pages 26 and 30); band 4%: yes  PASSED
+[side] alpha_AI: ours 5.65244, printed 5.643 (page 29); band 4%: yes  PASSED
+[side] s_AI: ours 0.873926, printed 0.8735 (page 29); band 4%: yes  PASSED
+[side] A_AI: ours 4.79523, printed 4.7661 (page 29); band 4%: yes  PASSED
+[side] eig_1: ours -7.57017, printed -6.452 (page 30); band 4%: no  FAILED
+[side] eig_2: ours -0.0775771, printed -0.077 (page 30); band 4%: yes, rounds to printed digits: no  FAILED
+[side] eig_3: ours 7.69674, printed 6.578 (page 30); band 4%: no  FAILED
+[side] A_gain_long_run_pct: ours 324.357, printed 321 (page 30); band 4%: yes  PASSED
+[side] y_gain_long_run_pct: ours 368.861, printed 366 (page 30); band 4%: yes  PASSED
+[path] employment_loss_5y_pp: ours 11.566, printed 11.5 (page 31); band 4%: yes, rounds to printed digits: no  MISS
+[path] A_gain_5y_pct: ours 45.7767, printed 45.5 (page 31); band 4%: yes, rounds to printed digits: no  MISS
+[path] y_gain_5y_pct: ours 49.6176, printed 49.3 (page 31); band 4%: yes, rounds to printed digits: no  MISS
+[path] A_gain_10y_pct: ours 94.815, printed 94.0 (page 31); band 4%: yes, rounds to printed digits: no  MISS
+[path] y_gain_10y_pct: ours 103.989, printed 103 (page 31); band 4%: yes, rounds to printed digits: no  MISS
+[path] y_avg_growth_10y_pct: ours 7.12895, printed 7.08 (Table 5, page 30); band 4%: yes, rounds to printed digits: no  MISS
+[side] pi_L_benchmark: ours 0.305793, printed 0.306 (page 28); band 4%: yes  PASSED
+[side] pi_H_benchmark: ours 0.327553, printed 0.328 (page 28); band 4%: yes  PASSED
+[model] largest collocation residual: 9.98e-09 (must be below 1e-5)  PASSED
+[model] steady state residual: 6.66e-16 (must be below 1e-9)  PASSED
+[model] some-AI steady state exists (pi_A > s_AI): PASSED
+[diagnostic] share of the long-run loss reached in 5 years: 0.528 (the abstract says about half)
+HEADLINE (long-run loss, a printed formula of two parameters; does not carry the level): MATCH
+PATH NUMBERS (5 and 10 years; carry the level): MISS (0 of 6 match by the full rule)

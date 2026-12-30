@@ -1,0 +1,14 @@
+Diagnostics, run after the frozen result (log/frozen.txt). None changes the frozen numbers.
+planted no_H_in_replacement: (True, 14)  (main_ok, number of failed checks)
+planted inverted_matching: solution failed (RuntimeError: some-AI steady state: 0 roots with A > 0)  (main_ok, number of failed checks)
+model as printed: (True, 3)
+phi = 0.0012 (the text's 0.12%): change -23.051%, kappa 0.07744, s0 0.6105, pi_A 1.9546, s_AI 0.8762, A_AI 4.7996, 5y loss 11.564 pp, eig -7.577 -0.0775 7.703
+T = 200: change -23.051%, kappa 0.07731, s0 0.6095, pi_A 1.9485, s_AI 0.8739, A_AI 4.7952, 5y loss 11.566 pp, eig -7.570 -0.0776 7.697
+unrounded delta 0.46210, mu 0.63189: change -23.022%, kappa 0.07728, s0 0.6093, pi_A 1.9482, s_AI 0.8732, A_AI 4.7854, 5y loss 11.559 pp, eig -7.563 -0.0775 7.689
+H_AI printed as 0.732: mu = 0.462/0.732: change -22.947%, kappa 0.07724, s0 0.6089, pi_A 1.9485, s_AI 0.8717, A_AI 4.7664, 5y loss 11.531 pp, eig -7.548 -0.0772 7.674
+Jacobian at the steady state:
+ [[-7.7323 -0.2855  1.7398]
+ [ 3.0306  0.      0.    ]
+ [-0.5904 -0.4197  7.7813]]
+eigenvalues with alpha not differentiated in s: [-7.6188 -0.1136  4.9551]
+eigenvalues of the Jacobian at t = 0: [-4.5216  0.0873  4.4738]

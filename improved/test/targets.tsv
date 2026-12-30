@@ -1,0 +1,21 @@
+name	printed	rounding_decimals	role	place in the paper
+long_run_employment_change_pct	-23	0	main	abstract; section 5.2, page 30 ("employment loss of 23%")
+kappa	0.077	3	side	Table 4, page 27; page 30
+s0	0.609		side	page 30
+pi_A	1.949		side	pages 26 and 30
+alpha_AI	5.643		side	page 29
+s_AI	0.8735		side	page 29
+A_AI	4.7661		side	page 29
+eig_1	-6.452		side	page 30
+eig_2	-0.077	3	side	page 30
+eig_3	6.578		side	page 30
+A_gain_long_run_pct	321		side	page 30
+y_gain_long_run_pct	366		side	page 30
+employment_loss_5y_pp	11.5	1	path	page 31
+A_gain_5y_pct	45.5	1	path	page 31
+y_gain_5y_pct	49.3	1	path	page 31
+A_gain_10y_pct	94.0	1	path	page 31
+y_gain_10y_pct	103	0	path	page 31
+y_avg_growth_10y_pct	7.08	2	path	Table 5, page 30
+pi_L_benchmark	0.306		side	page 28
+pi_H_benchmark	0.328		side	page 28

@@ -1,0 +1,65 @@
+Frozen note, study 124, "Artificial Intelligence and Technological Unemployment" (Ping Wang and Tsz-Nga Wong), BUILD.
+Written before any run of our code. Clock (from the command date, pasted as it printed): Tue Dec 29 19:06:54 PST 2026
+
+VERSION
+NBER Working Paper 33867, May 2025 (the version scored). The Federal Reserve Bank of Richmond Working Paper 26-01 (February 2026)
+prints the same 23 percent and the same parameter values (per the score); it is not used for the run. The journal version is not read.
+
+MAIN NUMBER
+Long-run change of employment in the some-AI steady state of the full model, relative to employment at the start (H0 = 0.95):
+(H_inf - H0)/H0, printed as "an employment loss of 23%" (section 5.2, page 30; abstract; Figure 1 draws the path).
+Our number: H_inf is the limit of the solved equilibrium path of the full model (equations 35, 36, 37, page 20), taken at the
+end of a long horizon (T = 400 years) and also as the fixed point of the steady state; both are reported; the path value decides.
+Target: -23 percent (a loss of 23).
+
+MATCH RULE (in full, as the brief gives it)
+Within 4 percent in levels and the same direction; AND, when the number has one or two digits or the band would also pass a wrong
+variant or "no effect", it must round to the printed digits. Both conditions hold together. The printed 23 has two digits, so our
+loss must lie in [22.08, 23.92] AND round to 23 (that is, lie in [22.5, 23.5)). A number that rounds to 23 but lies outside the band
+is a miss.
+
+INPUTS (all typed from Table 4, page 27, and the calibration text, pages 25 to 27; no download)
+eps_y 1.069; A0 1.130; rho 0.618; phi 0.0043; mu 0.632; delta 0.462; r 0.049; sigma 0.207; xi 0.5; theta 0.5; b 0.319;
+H0 = 0.95 (page 25); target initial job-finding rate alpha0 = 3.942 (page 26); y(A) = A^eps_y for A >= A0 (eq. 49).
+kappa is NOT taken from Table 4: it is calibrated by our code so that alpha(s0) = 3.942 on the path that converges to the some-AI
+steady state (page 30); Table 4's 0.077 is a side check.
+
+CHOICES THE PAPER LEAVES OPEN, frozen
+1. phi: 0.0043 (Table 4 and the text "we set phi = 0.0043"; the printed pi_A = 1.949 = (1 - 0.0043)/(0.049 + 0.462) confirms it;
+   8.025/1851 = 0.0043 too). The text's "0.12%" is not used. phi = 0.0012 is run only as a diagnostic after the result
+   (it gives pi_A = 1.955; it cannot change H_inf = delta/mu, only the existence condition pi_A > s_AI).
+2. Parameters as rounded in Table 4, not recomputed from their formulas (so delta/mu = 0.462/0.632 = 0.7310, while the text prints
+   0.732 on page 29 and 0.731 on page 28). Unrounded delta = ln2/1.5 and mu = 0.3*2000*(-ln 0.999)/0.95 only as a diagnostic.
+3. Matching function: alpha(s) = (theta*s/kappa)^(xi/(1-xi)) (page 29), so kappa = theta*s0*alpha0^((xi-1)/xi) (page 30).
+4. I_t = 1 iff s_t < pi_A (eq. 36); (x)_+ = max(x, 0).
+5. Solution method: our own, not the authors' forward-backward iteration (appendix, page 46). Outer loop: kappa by a root finder
+   so that alpha(s0) = 3.942. Inner: steady state (H = delta/mu, s and A from s-dot = 0 and H-dot = 0, page 29), then the saddle
+   path from (H0, A0) as a two-point boundary value problem on [0, T] with H(0) = H0, A(0) = A0 and s(T) on the stable manifold
+   (linearized at the steady state), solved by scipy solve_bvp with tolerance 1e-8; the paper's stopping rule is 1e-6.
+   T = 400 years. Diagnostic only: T = 200.
+6. Percent changes of A and y over 5 and 10 years: relative to t = 0 values A0 and y(A0). "Output gain" in the text is read as
+   labor productivity y (the paper's untargeted moment speaks of y rising 7.08 percent a year over 10 years, page 30).
+   Average growth over 10 years = ln(y10/y0)/10.
+7. "Employment loss of 11.5 percentage points over the first 5 years": H0 - H(5), in percentage points.
+
+SIDE NUMBERS (reported with their pair; a miss of a side number keeps the level if the main number matches)
+kappa 0.077 (Table 4; page 30); s0 0.609 (page 30); alpha_AI 5.643, s_AI 0.8735, A_AI 4.7661 (page 29); pi_A 1.949;
+eigenvalues of the Jacobian at the steady state -6.452, -0.077, 6.578 (page 30); A improvement 321 percent and productivity gain
+366 percent at the steady state (page 30); over 5 years: employment loss 11.5 pp, A +45.5 percent, y +49.3 percent; over 10 years:
+A +94.0 percent, y +103 percent (page 31); 10-year average growth of y 7.08 percent (Table 5); "about half" of the long-run loss
+within five years (abstract); benchmark thresholds pi_L 0.306 and pi_H 0.328 with alpha = 3.942 (page 28).
+Side numbers with printed digits: band and, where one or two digits, rounding. Eigenvalues: band on each.
+
+TESTS THAT MUST FAIL (planted before the check; run in test/)
+a. Base employment H0 = 1.0 in place of 0.95 (loss 26.9): main check must fail.
+b. delta from the monthly error rate, 0.489, in place of 0.462 (loss 18.5): must fail.
+c. Separation by AI without the factor H in eq. 36 (rho*mu*A in place of rho*mu*A*H): side checks of the path must fail.
+d. Matching function inverted, alpha = (kappa/(theta*s))^(xi/(1-xi)): the calibration or side checks must fail.
+e. The solved path must satisfy the ODEs (residual below 1e-5) and the steady state residuals must be below 1e-9.
+
+WHAT I HAD SEEN OF THE RESULT
+The score's reading says the printed formulas give employment 0.731 and a fall of 23.0 percent; by hand 0.462/0.632 = 0.731,
+and 1 - 0.731/0.95 = 0.230. So the main number is known to equal delta/mu at any steady state of the some-AI type; the run tests
+whether the solved model reaches that steady state at these parameters, and the side numbers test the rest of the model.
+I also checked by hand, before this note: pi_L about 0.306, pi_H about 0.328, kappa = 0.5*0.609/3.942 = 0.0772, and that
+y(A_AI)/y(A0) - 1 is about 366 percent with A_AI 4.7661. Nothing else.

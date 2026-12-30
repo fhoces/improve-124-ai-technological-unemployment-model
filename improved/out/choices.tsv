@@ -1,0 +1,10 @@
+choice	option used	why	place in the paper	effect on the main number
+cost share phi	0.0043	Table 4 and the text set 0.0043; the printed pi_A of 1.949 needs it; 8.025/1851 is 0.0043; the text's "0.12%" is not used	pages 26 and 27, Table 4	none (0.0012 gives the same -23.05 percent)
+parameter digits	as rounded in Table 4	the table is what the paper prints as the calibration	Table 4, page 27	unrounded delta and mu give -23.02 percent
+vacancy cost kappa	calibrated so that the initial job-finding rate is 3.942	the paper calibrates it this way; Table 4's 0.077 is checked, not used	page 30	none (the long-run employment is delta/mu)
+matching function	alpha = (theta*s/kappa)^(xi/(1-xi))	as printed with the Cobb-Douglas matching function	page 29; eq. 34, page 20	none
+adoption switch	I = 1 when s < pi_A	as printed	eq. 36, page 20	none at these parameters (s stays far below pi_A)
+solution method	collocation (scipy solve_bvp, tolerance 1e-8) with the terminal point on the stable manifold, linearized at the steady state	the authors' program is not published; their own method is a forward-backward iteration	appendix, page 46	none (T = 200 and T = 400 agree)
+horizon	400 years	long enough for the slow root (about -0.078 a year)	not stated	none
+"output gain" over 5 and 10 years	labor productivity y = A^eps_y	the paper's 10-year growth of 7.08 percent is stated for y	pages 30 and 31	side numbers only
+base of the employment loss	H0 = 0.95	the paper's formula (H_AI - H0)/H0	page 28	defines it

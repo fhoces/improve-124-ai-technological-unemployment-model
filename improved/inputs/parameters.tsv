@@ -1,0 +1,14 @@
+name	value	meaning	place in the paper
+eps_y	1.069	AI elasticity of productivity	Table 4, page 27; text page 25
+A0	1.130	initial AI capability	Table 4, page 27; text page 25
+rho	0.618	worker exposure to AI	Table 4, page 27; text page 25
+phi	0.0043	unit cost to replace workers by AI	Table 4, page 27; text page 26
+mu	0.632	AI learning rate	Table 4, page 27; text page 26
+delta	0.462	AI error rate	Table 4, page 27; text page 26
+r	0.049	discount rate	Table 4, page 27; text page 26
+sigma	0.207	job separation rate	Table 4, page 27; text page 26
+xi	0.5	vacancy elasticity of matching	Table 4, page 27; text page 26
+theta	0.5	firm's bargaining power	Table 4, page 27; text page 27
+b	0.319	nonemployment income ratio	Table 4, page 27; text page 27
+H0	0.95	employment before AI	text page 25
+alpha0	3.942	initial job-finding rate (calibration target for kappa)	text page 26
